@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gajic Motorsport</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="nav-container">
+        <a href="#home" class="logo">GAJIC MOTORSPORT</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#team">Team</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="section-bg hero">
+    <div class="section-content">
+        <h1>Precision. Power. Performance.</h1>
+        <p>Experience the thrill of motorsport with Gajic Motorsport.</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-bg about">
+    <div class="section-content">
+        <h2>About Us</h2>
+            <p>
+                Gajic Motorsport is dedicated to high-performance racing and motorsport excellence. 
+                Engineering precision, technical skill, and passion drive everything we do.
+            </p>
+            <br>
+            <p>
+                Our team focuses on perfecting every detail, from car setup to track strategy, 
+                ensuring that both drivers and machines perform at their peak.
+            </p>
+            <br>
+            <p>
+                With experience, discipline, and a love for racing, we constantly push boundaries 
+                and strive to improve with every project.
+            </p>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section-bg team">
+    <div class="section-content">
+        <h2>Our Team</h2>
+        <div class="grid">
+            <div class="card" onclick="openModal(this, 0)">
+                <img src="Slike/slika10.jpg" alt="Dario Gajić">
+                <h3>Dario Gajić</h3>
+                <p>Driver</p>
+            </div>
+            <div class="card" onclick="openModal(this, 1)">
+                <img src="Slike/slika61.jpg" alt="Dragan Gajić">
+                <h3>Dragan Gajić</h3>
+                <p>Driver</p>
+            </div>
+            <div class="card" onclick="openModal(this, 2)">
+                <img src="Slike/slika72.jpg" alt="Teo Horvat">
+                <h3>Teo Horvat</h3>
+                <p>Mechanic</p>
+            </div>
+            <div class="card" onclick="openModal(this, 3)">
+                <img src="Slike/slika6.jpg" alt="Dijan Gajić">
+                <h3>Dijan Gajić</h3>
+                <p>Mechanic</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="driverModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="" style="width:100%; border-radius:12px; margin-bottom:1rem;">
+            <h2 id="modalName"></h2>
+            <p><strong>Age:</strong> <span id="modalAge"></span></p>
+            <p><strong>Career Start:</strong> <span id="modalCareer"></span></p>
+            <p id="modalBio"></p>
+        </div>
+    </div>
+</section>
+
+<script>
+const drivers = [
+    { name: "Dario Gajić", age: 17, career: "2024", bio: "Dario started racing at 15 and quickly mastered car control and racecraft. Ambitious and focused, he constantly improves his lines and setups." },
+    { name: "Dragan Gajić", age: 47, career: "2004", bio: "Dragan is precise and experienced, able to read the track and adapt fast. Excels at mentoring and optimizing car performance." },
+    { name: "Teo Horvat", age: 55, career: "1998", bio: "Teo is the lead mechanic with decades of experience. His hands-on skills and attention to detail keep the cars performing at their best." },
+    { name: "Dijan Gajić", age: 12, career: "2023", bio: "Dijan is a quick-learning young mechanic, curious and eager. His enthusiasm and technical intuition make him a rising talent." }
+];
+
+function openModal(card, index) {
+    const modal = document.getElementById("driverModal");
+    const driver = drivers[index];
+    document.getElementById("modalImage").src = card.querySelector("img").src;
+    document.getElementById("modalName").textContent = driver.name;
+    document.getElementById("modalAge").textContent = driver.age;
+    document.getElementById("modalCareer").textContent = driver.career;
+    document.getElementById("modalBio").textContent = driver.bio;
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("driverModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("driverModal");
+    if(event.target === modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+<!-- GALLERY -->
+<section id="gallery" class="section-bg gallery">
+    <div class="section-content">
+        <h2>Gallery</h2>
+
+        <div class="gallery-wrapper">
+            <!-- FIRST 8 IMAGES (4 rows × 2 columns) -->
+            <div class="grid gallery-grid">
+                <img src="Slike/slika59.jpg">
+                <img src="Slike/slika11.jpg">
+                <img src="Slike/slika5.jpg">
+                <img src="Slike/slika15.jpg">
+                <img src="Slike/slika16.jpg">
+                <img src="Slike/slika21.jpg">
+                <img src="Slike/slika69.jpg">
+                <img src="Slike/slika60.jpg">
+            </div>
+
+            <!-- HIDDEN IMAGES -->
+            <div class="grid gallery-grid more-images" id="moreImages">
+                <img src="Slike/slika62.jpg">
+                <img src="Slike/slika31.jpg">
+                <img src="Slike/slika18.jpg">
+                <img src="Slike/slika44.jpg">
+                <img src="Slike/slika36.jpg">
+                <img src="Slike/slika12.jpg">
+                <img src="Slike/slika65.jpg">
+                <img src="Slike/slika42.jpg">
+                <img src="Slike/slika3.jpg">
+                <img src="Slike/slika28.jpg">
+                <img src="Slike/slika24.jpg">
+                <img src="Slike/slika38.jpg">
+                <img src="Slike/slika1.jpg">
+                <img src="Slike/slika40.jpg">
+                <img src="Slike/slika37.jpg">
+                <img src="Slike/slika46.jpg">
+                <img src="Slike/slika66.jpg">
+                <img src="Slike/slika48.jpg">
+                <img src="Slike/slika53.jpg">
+                <img src="Slike/slika49.jpg">
+                <img src="Slike/slika26.jpg">
+                <img src="Slike/slika19.jpg">
+                <img src="Slike/slika41.jpg">
+                <img src="Slike/slika50.jpg">
+                <img src="Slike/slika39.jpg">
+                <img src="Slike/slika4.jpg">
+                <img src="Slike/slika20.jpg">
+                <img src="Slike/slika43.jpg">
+                <img src="Slike/slika58.jpg">
+                <img src="Slike/slika51.jpg">
+                <img src="Slike/slika35.jpg">
+                <img src="Slike/slika27.jpg">
+                <img src="Slike/slika46.jpg">
+                <img src="Slike/slika17.jpg">
+                <img src="Slike/slika33.jpg">
+                <img src="Slike/slika71.jpg">
+                <img src="Slike/slika34.jpg">
+                <img src="Slike/slika68.jpg">
+                <img src="Slike/slika40.jpg">
+                <img src="Slike/slika42.jpg">
+            </div>
+        </div>
+
+        <button class="gallery-btn" id="galleryBtn" onclick="showMoreGallery()">
+            See more
+        </button>
+    </div>
+</section>
+
+<script>
+function showMoreGallery() {
+    document.getElementById("moreImages").style.display = "grid";
+    document.getElementById("galleryBtn").style.display = "none";
+}
+</script>
+
+<!-- CONTACT -->
+<section id="contact" class="section-bg contact">
+    <div class="section-content">
+        <h2>Contact</h2>
+        <p>Email: info@gajicmotorsport.com</p>
+        <p>Phone: +386 41 431 543 / +43 664 5335364</p>
+        <p>Selovec 80, Šentjanž pri Dravogradu 2373 Slovenia</p>
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 Gajic Motorsport
+</footer>
+
+</body>
+</html>
